@@ -76,6 +76,65 @@ conn = oracledb.connect(
 conn.close()
 ```
 
+## Bruke hemmeligheter i R/Notebooks
+
+1. Opprett/aktiver python miljø i prosjektet
+
+2. Installer python pakke `ipykernel` og `oracledb` i miljø:
+    ```shell
+    uv pip install ipykernel
+    uv pip install oracledb
+    ```
+
+3. Installer R pakke for python:
+    ```R
+    install.packages(c("reticulate"))
+    ```
+    !!! note
+    Hvis du får problem ved installasjon av pakke, les [her:](https://datadoc.ansatt.nav.no/produkter/knast/bruk/jupyter/#apne-i-brannmur-mot-datasett-og-pakkerepo)
+
+4. Kjør `dvh` i terminalen, og følg vanlig KSM prosess.
+
+5. Sett opp R kode for å ta i bruk python miljø:
+    ```R
+    settings <- jsonlite::fromJSON("/home/user/.codeoss-cloudworkstations/data/Machine/settings.json")
+    python <- settings[["python.defaultInterpreterPath"]]
+
+    if (!is.character(python) || length(python) != 1L || !nzchar(python)) {
+        stop("python.defaultInterpreterPath is missing or invalid")
+    }
+
+    python <- path.expand(python)
+    if (dir.exists(python)) {
+        python <- file.path(python, "bin", "python")
+    }
+
+    if (!file.exists(python)) {
+        stop("Python executable not found: ", python)
+    }
+
+    Sys.setenv(RETICULATE_PYTHON = python)
+    print(python)
+    library(reticulate)
+    ```
+
+6. Opprett kobling mot databasen:
+    ```R
+    os <- import("os")
+    oracledb <- import("oracledb")
+
+    dsn <- paste0(
+        os$environ["DBT_DB_HOST"], ":",
+        os$environ["DBT_DB_PORT"], "/",
+        os$environ["DBT_ENV_SERVICE"]
+    )
+    conn <- oracledb$connect(
+        user = os$environ["DBT_ENV_SECRET_USER"],
+        dsn = dsn
+    )
+    ```
+
+
 ### Ved bruk av `dvh-tools`, legg følgende sjekk i `_create_connection()`:
 Hvis du kjører samme kode i annet verktøy (f.eks. Airflow), så kan du legge til condition i koden så at den finner hemmelighet på riktig måte.
 
