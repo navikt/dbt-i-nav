@@ -156,12 +156,13 @@ For boolske verdier foretrekkes navn som er enkle å forstå:
 
 ### Dato tid
 Følg DIM_TID det det er mulig.
-- utbet_aar_mnd, number
-- utbet_dato, date -- dagsoppløsning
-- utbet_mnd, date -- månedsoppløsning
-- utbet_tid, date -- Sekundoppløsning
-- utbet_ts, timestamp -- (Nav-tid).
-- utbet_utc, timestamp -- UTC mikrosekund. Hovedsaktlig for staging og maskinfelter.
+
+- `utbet_aar_mnd`, number
+- `utbet_dato`, date -- dagsoppløsning
+- `utbet_mnd`, date -- månedsoppløsning
+- `utbet_tid`, date -- Sekundoppløsning
+- `utbet_ts`, timestamp -- (Nav-tid).
+- `utbet_utc`, timestamp -- UTC mikrosekund. Hovedsaktlig for staging og maskinfelter.
 - 
 Eksempler: 
 
